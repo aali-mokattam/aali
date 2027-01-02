@@ -2,6 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>
+/* set language + direction before the page paints */
+(function(){try{
+  var L=["ar","en","fr","de","ru"],c=null,m=/[?&]lang=([A-Za-z]{2})(?:&|#|$)/.exec(location.search);
+  if(m)c=m[1].toLowerCase();
+  if(!c||L.indexOf(c)<0){try{c=localStorage.getItem("aali_lang")}catch(e){}}
+  if(!c||L.indexOf(c)<0)c="ar";
+  var d=document.documentElement;
+  d.setAttribute("lang",c==="ar"?"ar":c);
+  d.setAttribute("dir",c==="ar"?"rtl":"ltr");
+  if(c!=="ar")d.className+=(d.className?" ":"")+"lang-"+c;
+  try{localStorage.setItem("aali_lang",c)}catch(e){}
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>تم تسجيل بياناتك — أعالي المقطم</title>
 <meta name="robots" content="noindex,follow">
@@ -48,16 +62,48 @@
     background:linear-gradient(180deg,#d9bb77,#b8934a);color:#20180a;font-weight:800;margin-top:18px}
   footer{text-align:center;font-size:.75rem;color:#7b8095;padding:0 0 30px}
   footer a{color:#5b6070}
+  /* language switcher */
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .top img{width:96px;height:auto}
+  .lang{position:relative;flex:0 0 auto}
+  .lang-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 11px;border-radius:11px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(232,211,160,.38);color:#fff;font:inherit;
+    font-size:.82rem;font-weight:700;line-height:1;cursor:pointer}
+  .lang-btn:hover,.lang-btn:focus-visible{background:rgba(255,255,255,.17);border-color:#e8d3a0;outline:none}
+  .lang-btn .globe{width:16px;height:16px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .lang-btn .chev{width:11px;height:11px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;transition:transform .18s}
+  .lang-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .lang-name{white-space:nowrap;max-width:40vw;overflow:hidden;text-overflow:ellipsis}
+  .lang-menu{position:absolute;z-index:60;top:calc(100% + 6px);inset-inline-end:0;min-width:186px;max-width:calc(100vw - 24px);
+    margin:0;padding:6px;list-style:none;background:#fff;color:#0f1226;border:1px solid #e5e0d5;
+    border-radius:12px;box-shadow:0 18px 40px -22px rgba(6,10,34,.6)}
+  .lang-menu[hidden]{display:none}
+  .lang-menu a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:9px;text-decoration:none;
+    color:#0f1226;font-size:.94rem;font-weight:600}
+  .lang-menu a:hover,.lang-menu a:focus-visible{background:#f4efe2;outline:none}
+  html:not([lang="ar"]) body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+  html:not([lang="ar"]) h1,html:not([lang="ar"]) h2,html:not([lang="ar"]) p,html:not([lang="ar"]) li,
+  html:not([lang="ar"]) ol,html:not([lang="ar"]) footer,html:not([lang="ar"]) .lang-menu a{
+    hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;word-break:normal}
+  html:not([lang="ar"]) .lang-menu a{hyphens:none}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="./"><img src="assets/aali-logo.png" width="320" height="243" alt="أعالي"></a></div></header>
+<header class="top"><div class="wrap"><a href="./"><img src="assets/aali-logo.png" width="320" height="243" alt="أعالي"></a>
+    <div class="lang" id="lang">
+      <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">
+        <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 2.6 15.4 0 18-2.6-2.6-2.6-15.4 0-18Z"/></svg>
+        <span class="lang-name">العربية</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" role="menu" aria-label="اللغة" hidden></ul>
+    </div></div></header>
 <main>
   <div class="wrap">
     <div class="card">
       <div class="ok">✓</div>
       <h1>تم تسجيل بياناتك</h1>
-      <p>وصلتنا بياناتك لمشروع <b>أعالي — الهضبة العليا، المقطم</b>. هنتواصل معاك في أقرب وقت نحدد معاك ميعاد زيارة المشروع.</p>
+      <p data-i18n-html="thanks.intro">وصلتنا بياناتك لمشروع <b>أعالي — الهضبة العليا، المقطم</b>. هنتواصل معاك في أقرب وقت نحدد معاك ميعاد زيارة المشروع.</p>
       <ol>
         <li><b>بنتواصل معاك</b> نأكد البيانات ونسأل على احتياجك.</li>
         <li><b>بنحدد ميعاد زيارة</b> للمشروع تشوف الموقع والوحدات.</li>
@@ -70,5 +116,7 @@
 <footer>
   تطوير: شركة النصر للإسكان والتعمير · <a href="privacy.html">سياسة الخصوصية</a>
 </footer>
+<script src="i18n-data.js"></script>
+<script src="i18n.js"></script>
 </body>
 </html>
