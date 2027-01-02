@@ -167,7 +167,7 @@
       if (c === lang) continue;
       var o = LANGS[c] || {};
       html += '<li role="none"><a role="menuitem" href="' + esc(urlFor(c)) + '" hreflang="' + c +
-        '" lang="' + esc(o.htmlLang || c) + '" data-lang="' + c + '">' + esc(o.native || c) + "</a></li>";
+        '" lang="' + esc(o.htmlLang || c) + '" data-lang="' + c + '" data-keep-href="1">' + esc(o.native || c) + "</a></li>";
     }
     menu.innerHTML = html;
 
